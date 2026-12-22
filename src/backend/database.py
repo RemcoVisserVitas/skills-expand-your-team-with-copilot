@@ -30,6 +30,10 @@ def init_database():
             {"$setOnInsert": initial_activities["Manga Maniacs"]},
             upsert=True
         )
+        activities_collection.update_one(
+            {"_id": "Manga Maniacs"},
+            {"$set": {"description": initial_activities["Manga Maniacs"]["description"]}}
+        )
             
     # Initialize teacher accounts if empty
     if teachers_collection.count_documents({}) == 0:
@@ -39,7 +43,7 @@ def init_database():
 # Initial database if empty
 initial_activities = {
     "Manga Maniacs": {
-        "description": "Explore the fantastic stories of the most interesting characters from Japanese Manga (graphic novels).",
+        "description": "From unforgettable heroes to fantastical worlds, dive into the stories and characters that make Japanese manga so captivating!",
         "schedule": "Tuesdays at 7:00 PM",
         "schedule_details": {
             "days": ["Tuesday"],
